@@ -1642,7 +1642,7 @@ $$
 - 2026.08：DeepSeek Harness & Grok Bot
 - 2026.09：Jev & RSI(例如Harness^2)
 - 2026.10：Pi 1.0(durable) & Muse & LayerFS 1.0
-- 2026.11：dsh-superagent
+- 2026.11：dsh-superagent & Antigravity Orchestra
 
 ## RAG
 

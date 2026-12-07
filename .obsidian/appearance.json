@@ -4,5 +4,7 @@
   "monospaceFontFamily": "Cascadia Code NF,Maple Mono NF CN",
   "enabledCssSnippets": [
     "custom"
-  ]
+  ],
+  "showRibbon": true,
+  "interfaceFontFamily": "HYZhengYuan,Maple Mono NF CN"
 }
