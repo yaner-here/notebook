@@ -1643,6 +1643,7 @@ $$
 - 2026.09：Jev & RSI(例如Harness^2)
 - 2026.10：Pi 1.0(durable) & Muse & LayerFS 1.0
 - 2026.11：dsh-superagent & Antigravity Orchestra
+- 2026.12：Freehand(Harness精简化)
 
 ## RAG
 
@@ -2293,7 +2294,7 @@ SkillOpt-sleep的流程是：
 ### 你平时用过哪些AI工具？
 
 - IDE：Codex、Claude Code、OpenCode、OhMyPi
-- API：cc-switch
+- API：cc-switch、Magpie
 - Skill：SkillsManager
 - Session：AgentsView
 - Memory：TencentDB-agent-memory、OpenViking
@@ -2437,11 +2438,36 @@ DeepAgents使用底层的LangGraph作为编排框架。类似的，DeepSeek Harn
 1. Chrome/Firefox规定：在同一个域名下，HTTP 1.1的每个SSE都占用了一个TCP，最大连接数为`6`。如果用户开了`>6`个标签页，那么连接池资源会被耗尽，SSE被长时间阻塞而导致长时间刷不出Token。后来HTTP 2.0同通过多路复用解决了这个问题，双方可以通过协商决定最大连接数，默认为`100`，理论值无穷大。
 2. WebSocket是通过HTTP的`Upgrade: websocket`实现的，对于一些老旧的WAF/CDN来说，有可能会被拦截，兼容性较差。
 
-## LLM网关的作用是什么？
+### LLM网关的作用是什么？
 
 - 网关的通用能力：统一鉴权、限流/配额、日志追踪、负载均衡/故障转移、输入输出内容安全校验。
 - 意图识别，根据任务难度自适应路由到LLM，节省Token成本。
 
+### Harness现在为什么朝着轻量化方向发展？
+
+[《HarnessTax: How Much Does the Harness Matter for Coding Agents?》avXiv.2612.05657](https://arxiv.org/abs/2612.05657)
+- 相同的模型，不同的Harness：
+	- 短任务/长任务的成功率均相同，因此长程Harness是伪命题，厂商模型不必与厂商Harness绑定。
+	- 越简单的Harness成本越低，大致为`FreeHand:Pi:Codex:Claude ≈ 0.75:1:2:2.5`。
+	- 长程任务需要Harness做好容错，例如加载大量图片需要控制总Token长度，Bash需要超时检测机制。
+- Harness组件：
+	- 子Agent：主Agent向子Agent传递的信息有损，因此会导致突破规则的Reward Hacking、成本`×10`倍，但成功率不变。
+	- 工具集：切换到简单的工具集，成本`×0.7`倍。
+	- 工具输出截断策略：成本`规则过滤:预览首:预览首尾 ≈ 1:0.85:0.8`
+	- 上下文压缩：甜点区间是伪命题，降低上下文窗口会导致成功率、成本、耗时均恶化，反而从不压缩(1M上下文)能降低时间(`-28%`)却不影响成功率和成本。
+
+[《FREEHAND: The Bitter Lesson Comes to Agent Harnesses》arXiv.2612.02442](https://arxiv.org/abs/2612.02442)
+- Harness的工具只有`bash`这一种，上下文`messages[]`实时映射为文件，Agent可以按需对数组中的元素做卸载和总结，相比于由Harness被动触发的、固定阈值的上下文压缩而言，节省成本`-18%`。
+- System Prompt：提供了很多内置工具，将`bash`包装成更安全、更易于审计的接口，通过限制决策空间来降低调用错误率与可控性。
+	- Gemini CLI：用自然语言规定采用`Research->Plan->Exec`工作流。
+	- Codex：用自然语言规定优先`rg`、优先并行、开发Skills。
+	- OpenCode：用自然语言规定有限使用专用`read/write`工具，而非`bash`。
+	- DeepSeek Harness：用自然语言规定优先开子Agent，用于卸载上下文。
+- ShowCase：
+	- 使用Computer Use会导致大量的`截图 → 鼠标/键盘操作`循环会话，不如让Agent`编写并执行PyAutoGUI脚本 → 截图`的单轮会话。
+	- 使用Read工具会一次性加载完整PDF文件到上下文中，不如让Agent用`pdftotext + grep`筛选内容。
+	- 使用Bash工具会导致长任务触发超时，从而被频繁唤醒，不如移除超时限制。
+	- 使用大量System Prompt可能会触发模型的SafeGuard，不如使用轻量级System Prompt绕开安全误报。
 ## IDE
 
 ### 如何统计一个项目中AI生成的代码数量？
