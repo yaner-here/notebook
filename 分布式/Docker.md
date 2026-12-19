@@ -71,7 +71,7 @@ subgraph VirtualMachine1 ["第一类虚拟机"]
 
 容器的状态有以下五种：
 
-- 已创建(created)：容器已通过`docker craete`命令初始化，但未曾启动过。
+- 已创建(created)：容器已通过`docker create`命令初始化，但未曾启动过。
 - 重启中(restarting)：上一次该容器启动失败，现在重新尝试启动中
 - 。
 - 运行中(running)
@@ -971,14 +971,14 @@ DockerFile支持众多指令：
 > 			GitOther["..."]
 > 		end
 > 		subgraph GitRepository ["仓库"]
-> 			subgraph GitRepositoryVersonA ["某Git项目的版本A"]
+> 			subgraph GitRepositoryVersionA ["某Git项目的版本A"]
 > 				GitTagA["标签A"]
 > 				GitTagB["标签B"]
 > 			end
-> 			subgraph GitRepositoryVersonB ["某Git项目的版本B"]
+> 			subgraph GitRepositoryVersionB ["某Git项目的版本B"]
 > 				GitTagC["标签C"]
 > 			end
-> 			subgraph GitRepositoryVersonOther ["..."]
+> 			subgraph GitRepositoryVersionOther ["..."]
 > 				GitTagOther["..."]
 > 			end
 > 		end
@@ -1247,7 +1247,7 @@ C:\> docker images redis
   	redis        latest    f1b6973564e9   2 weeks ago    113MB
   ```
 
-- `docker tag SOURCE_IAMGE:TAG TARGET_REPO(用户名/仓库):TAG`
+- `docker tag SOURCE_IMAGE:TAG TARGET_REPO(用户名/仓库):TAG`
 
   ```shell
   C:\> docker tag new_repo:latest user/another_repo
@@ -1852,7 +1852,7 @@ MountPoint2--"-v<br/>C:/backup:/backup"-->NewFile
   ```
   
   ```shell
-  C:\> docker build -t alpint:customize
+  C:\> docker build -t alpine:customize
   C:\> docker run -it alpine:customize
   	/ # ls /
   		MountFolder etc     media   proc    sbin    tmp
@@ -2491,7 +2491,7 @@ pythonserver-identidock-1 exited with code 1
 >    
 > 2. `exec user process caused: no such file or directory`
 >
->    经过排查发现，该指令是因为`uWSGI`没有导入环境变量中。即使清空`cmd.sh`并`dokcer exec pip install uWSGI`，`uWSGI`也没有导入环境变量中。
+>    经过排查发现，该指令是因为`uWSGI`没有导入环境变量中。即使清空`cmd.sh`并`docker exec pip install uWSGI`，`uWSGI`也没有导入环境变量中。
 >
 >    奇怪的是，如果从`ubuntu`开始手动配置环境，或弃用`docker-compose.yml`就能导入环境变量，捏麻麻滴电脑真是太奇妙啦😅
 >
@@ -3227,7 +3227,7 @@ C:/> docker images
 # 指定作者名称,此处设为normaluser
 C:/> docker trust key generate normaluser
 	Generating key for normaluser...
-	# 指定私钥并加盐(Docker随机生成的7为小写+数字字符串)
+	# 指定私钥并加盐(Docker随机生成的7位小写+数字字符串)
 	Enter passphrase for new normaluser key with ID *SALT*: *dockersignature*
 	Repeat passphrase for new normaluser key with ID *SALT*: *dockersignature*
 	# 输出公钥文件到shell当前目录
@@ -3388,7 +3388,7 @@ def get_identicon(name):
 
 [`Jenkins`](https://www.jenkins.io/zh/)是一个开源的持续集成服务器。当源码被修改并推送到`identicon`项目时，`Jenkins`可以自动检测到这些变化并自动构建新镜像，同时执行单元测试并生成测试报告。
 
-`Jenkins`提供多种平台的版本可供下载，囊括了`Ubundu`系、`Debian`系、`CentOS`系、`Fedora`系、`RedHat`系、`Windows`、`FreeBSD`系、`MacOS`，最重要的是兼容`Docker`平台。为了让`Jenkins`容器能自动构建镜像，我们有两种方法——`Docker`套接字挂载和`Docker-In-Docker`。
+`Jenkins`提供多种平台的版本可供下载，囊括了`Ubuntu`系、`Debian`系、`CentOS`系、`Fedora`系、`RedHat`系、`Windows`、`FreeBSD`系、`MacOS`，最重要的是兼容`Docker`平台。为了让`Jenkins`容器能自动构建镜像，我们有两种方法——`Docker`套接字挂载和`Docker-In-Docker`。
 
 ```mermaid
 flowchart TB
@@ -3529,7 +3529,7 @@ C:/> docker run --rm --privileged -t -i -e LOG=file jpetazzo/dind
 > end
 > subgraph DockerDevelopment ["Docker开发模式"]
 > 	DockerDevelopmentCoding{"写代码"}-->
-> 	DockerDevelopmentEnsureRunnindOldDocker["确保原Docker运行"]-->
+> 	DockerDevelopmentEnsureRunningOldDocker["确保原Docker运行"]-->
 > 	DockerDevelopmentBuildWithOldDocker["原Docker编译"]-->
 > 	DockerDevelopmentStopOldDocker["终止原Docker"]-->
 > 	DockerDevelopmentRunNewDocker["运行新Docker"]-->

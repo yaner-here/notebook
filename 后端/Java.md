@@ -200,7 +200,7 @@ C:/>python
 System.out.println(0.2-0.3); // -0.09999999999999998
 ```
 
-`IEEE-754`作为最广泛使用的浮点数计算标准，被各大平台、架构和操作系统支持。如果不考虑兼容性的话，我们可以使用Java提供的`java.math.BigDemical`类，实现任意精度的浮点数运算：
+`IEEE-754`作为最广泛使用的浮点数计算标准，被各大平台、架构和操作系统支持。如果不考虑兼容性的话，我们可以使用Java提供的`java.math.BigDecimal`类，实现任意精度的浮点数运算：
 
 ```java
 public class Demo {
@@ -352,7 +352,7 @@ if (condition){
     command_1;
     command_2;
     ...
-} eles if (condition) {
+} else if (condition) {
     command;
 } else {
     command;
@@ -518,7 +518,7 @@ try(InputStream file = new FileInputStream("/usr/bin/info.txt")){
 
 `assert expression;`或`assert expression:errcode;`能在`expression`为假时抛出`java.lang.AssertionError`异常，并将`errcode`传给`AssertionError()`构造方法。
 
-Java编译时虽然会将`assert`包括在内，但是在执行时为了保铮执行效率，默认情况下禁用了断言。为了开启/禁用断言，需要给命令行指定参数。
+Java编译时虽然会将`assert`包括在内，但是在执行时为了保证执行效率，默认情况下禁用了断言。为了开启/禁用断言，需要给命令行指定参数。
 
 ```shell
 java -ea # 除系统类之外,开启所有类的断言
@@ -833,7 +833,7 @@ public class Point2d
 
 ### §2.8.1 定义类
 
-定义格式如下：访问控制修饰符 + 关键字`class` + 类名称 [ + `extends`关键字 + 父类名称] [ + 关键字`inplemetns`+ 接口_1 , 接口2 , ...]
+定义格式如下：访问控制修饰符 + 关键字`class` + 类名称 [ + `extends`关键字 + 父类名称] [ + 关键字`implements`+ 接口_1 , 接口2 , ...]
 
 ```java
 public class Integer extends Number implements Serializable,Comparable{
@@ -1205,7 +1205,7 @@ Java允许使用`abstract`修饰符声明方法并创建抽象类，用于只定
 - 只要类中有一个`abstract`方法，那么这个类本身就自动成为抽象类，而且必须用`abstract`显式声明为抽象类。
 - 抽象类无法实例化。
 - 抽象类的子类必须覆盖其声明的所有方法才能实例化。
-- 抽象类的子类如果没有覆盖其声明的所有方法，则该子类还是抽象类，而且不需使用`abstruct`显式声明为抽象类。
+- 抽象类的子类如果没有覆盖其声明的所有方法，则该子类还是抽象类，而且不需使用`abstract`显式声明为抽象类。
 - 使用`static`、`private`、`final`声明的方法不能是抽象方法，因为其在子类中不能覆盖。
 - 使用`final`修饰的类不能是抽象类。
 
@@ -1274,7 +1274,7 @@ abstract class ActualShape extends Shape{
 | 修饰符         | 用于       | 效果                                                         |
 | -------------- | ---------- | ------------------------------------------------------------ |
 | `abstract`     | 类         | 该类不能实例化,可能包含只声明未实现的方法                    |
-|                | 接口       | 加与不加都一样,因为所有借口默认都是抽象的                    |
+|                | 接口       | 加与不加都一样,因为所有接口默认都是抽象的                    |
 |                | 方法       | 该方法没有主体,主题由子类提供                                |
 | `default`      | 方法       | 该接口方法的实现是可选的,若未实现,则让接口为该方法所属的类提供默认实现 |
 | `final`        | 类         | 不能创建该类的子类                                           |
@@ -1541,7 +1541,7 @@ interface Centered{
 与扩展类相似，接口也可以被扩展，但是子接口可以有多个父接口。子接口会继承每个父接口中的所有方法和常量，实现这个子接口的类必须实现其自定义的和继承而来的所有方法。
 
 ```java
-interface Positionanle extends Centered{
+interface Positionable extends Centered{
     void setUpperRightCorner(double x,double y)；
 }
 ```
@@ -1787,7 +1787,7 @@ public enum RegularPolygon{
 
 与普通的接口不同，注解还有以下特点：
 
-- 注解都从`java.lang.annotation.Annotation`隐式扩展而来，是`java.lang.annotation.Annotaion`的子接口。
+- 注解都从`java.lang.annotation.Annotation`隐式扩展而来，是`java.lang.annotation.Annotation`的子接口。
 - 注解都不能泛型化。
 - 注解不能作为父接口拓展子接口。
 - 注解内定义的方法不能含参数，不能抛出异常，返回类型有限制，可以有一个默认返回值。
@@ -1954,7 +1954,7 @@ public class Demo {
 }
 ```
 
-为了处理流，我们必须改变过去的方式，只有当需要时才从流中取出元素，也就是按需读取下一个元素。这种特殊需求对应的的关键技术被称为惰性求值(Eager Evaluation)：
+为了处理流，我们必须改变过去的方式，只有当需要时才从流中取出元素，也就是按需读取下一个元素。这种特殊需求对应的关键技术被称为惰性求值(Eager Evaluation)：
 
 ```java
 public class Demo {
@@ -1968,7 +1968,7 @@ public class Demo {
         List<String> famousQuotesListString = Arrays.asList(famousQuotesStringArray);
         List<String> words = famousQuotesListString.stream() // List实例转化为Stream实例
                 /* flatMap()将Stream流拆成单行字符串作为line
-                 * 将line导入lanmbda表达式中,由split()方法拆成单词构成的数组
+                 * 将line导入lambda表达式中,由split()方法拆成单词构成的数组
                  * 最终Stream.of()根据单行单词数组生成对应的Stream流
                  * flatMap()将这些Stream流合并到一个总体的Stream流中
                  */
@@ -2223,7 +2223,7 @@ public interface Iterable<T>{
 | `LinkedList`           | 双向链表 | Java 1.2       | ×        | 高效插入和删除                                               |
 | `CopyOnWriteArrayList` | 数组     | Java 5.0       | √        | 线程安全,遍历快,修改慢                                       |
 | `Vector`               | 数组     | Java 1.0       | √        | `synchronized`,已过时                                        |
-| `Stack`                | 数组     | Java 1.0       | √        | 扩展自`Vertor`,支持`push()`/`pop()`/`peek()`,已过时,推荐使用新一代的`Deque` |
+| `Stack`                | 数组     | Java 1.0       | √        | 扩展自`Vector`,支持`push()`/`pop()`/`peek()`,已过时,推荐使用新一代的`Deque` |
 
 ### §2.14.4 `Map`接口
 
@@ -2317,7 +2317,7 @@ public class Demo {
 
 ### §2.14.5 `Queue`/`BlockingQueue`接口
 
-`queue`是一组有序的元素，提取时按找插入元素的顺序从头读取，根据插入元素的顺序分为两类：先进先出队列(FIFO,First-In,First-Out)和后进先出(LIFO,Last-In,First-Out)队列。
+`queue`是一组有序的元素，提取时按照插入元素的顺序从头读取，根据插入元素的顺序分为两类：先进先出队列(FIFO,First-In,First-Out)和后进先出(LIFO,Last-In,First-Out)队列。
 
 `queue`内允许出现重复的元素，但不能根据索引获取值。
 
@@ -2434,7 +2434,7 @@ public class Demo{
 
 ### §2.15.1 `+`运算符
 
-`ElemType + String`会自动尝试将`ElemType`转化为`String`，然后再讲两者拼接起来。
+`ElemType + String`会自动尝试将`ElemType`转化为`String`，然后再将两者拼接起来。
 
 `String`不能直接转换为`ElemType`，必须使用对应数据类型的`ElemType.parseElemType(String)`方法。
 
@@ -3717,7 +3717,7 @@ class Circle{
     public Circle(double radius){
         this.radius = radius;
     }
-    public double getRedius(){
+    public double getRadius(){
         return this.radius;
     }
     public void setRedius(double radius){
@@ -3729,7 +3729,7 @@ class PlaneCircle extends Circle{
     public PlaneCircle(double radius,double centerX,double centerY){
         super(radius); // 超类方法
         this.radius = radius; // 字段继承
-        this.setRedius(redius); // 访问器
+        this.setRadius(radius); // 访问器
         this.centerX = centerX;
         this.centerY = centerY;
     }
@@ -3832,7 +3832,7 @@ try{
 
 ```mermaid
 flowchart LR
-  subgraph Creater ["创建器"]
+  subgraph Creator ["创建器"]
     InitialState["初始化状态"]
   end
   subgraph LivingPeriod ["生存期"]
@@ -3903,7 +3903,7 @@ bigArray = null; // 解除引用,这时new int[10000]就会被删除
 
 1. 遍历整个分配表中的对象，把每个对象都标记为“已死亡”。
 2. 从指向堆的局部变量开始，跟踪这些变量指向的存储在迭代表中的对象，发现一个就将其重新标记为“存活”。重复该过程，遍历所有指向堆的局部变量。
-3. 便利整个分配表中的对象，回收那些标记为“已死亡”对象的内存，然后把这些内存重新放回可用内存列表中，最后在分配表中删除这些对象。
+3. 遍历整个分配表中的对象，回收那些标记为“已死亡”对象的内存，然后把这些内存重新放回可用内存列表中，最后在分配表中删除这些对象。
 
 上面的步骤是最理想的情况。现实情况中，所有对象的内存都由分配表指定，因此`JVM`在堆内存耗尽之前就会触发垃圾回收程序。我们知道这一算法要遍历整个分配表，而且直接给所有的对象全都标记为“已死亡”。此时程序仍然在运行，不断地更改分配表，这两者之间互相冲突，最终导致内存表中的数据被破坏，也就是**结果腐化**。
 

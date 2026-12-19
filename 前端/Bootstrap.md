@@ -523,7 +523,7 @@ Bootstrap通过设置原生CSS中的`flex-direction`属性值，为弹性布局�
 
 ### §1.3.3 `.justify-content-*`
 
-Bootstrap通过更改原生CSS中的`justify-contnet`属性值，封装了一系列控制弹性布局元素排列的属性。
+Bootstrap通过更改原生CSS中的`justify-content`属性值，封装了一系列控制弹性布局元素排列的属性。
 
 ```css
 .justify-content-start {
@@ -1994,7 +1994,7 @@ Bootstrap为`<table>`提供了多种个性化主题的属性。
 
 ### §2.9.3 响应式表格(`.table-responsive`)
 
-Bootstrap提供了`.table-responsive`属性，当表格内容过长时，会自动创建水平滚动条。同样地，Bootstrap也提供了相应的响应式属性`.table-repsonsive-<BREAK_POINT>`。
+Bootstrap提供了`.table-responsive`属性，当表格内容过长时，会自动创建水平滚动条。同样地，Bootstrap也提供了相应的响应式属性`.table-responsive-<BREAK_POINT>`。
 
 ```css
 .table-responsive {
@@ -2819,7 +2819,7 @@ Bootstrap封装了原生CSS中的`box-shadow`属性值。
 
 ## §2.18 表单(`.form-*`)
 
-我们直到，HTML提供了`<input>`、`<select>`、`<option>`、`<textarea>`等表单元素，
+我们知道，HTML提供了`<input>`、`<select>`、`<option>`、`<textarea>`等表单元素，
 
 ```css
 input, button, select, optgroup, textarea {
@@ -6225,7 +6225,7 @@ Bootstrap提供了卡片`.card`的样式，包含以下附属属性：
                 <h2 class="accordion-header">
                     <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#collapse-1">这里是标题</button>
                 </h2>
-                <div class="accordion accrodion-aollapse collapse show" id="collapse-1">
+                <div class="accordion accordion-collapse collapse show" id="collapse-1">
                     <div class="accordion-body">
                         <p>这里是内容</p>
                     </div>
@@ -6277,7 +6277,7 @@ Bootstrap在`.accordion`的基础上，引入了`.accordion-flush`，用于将�
                 <h2 class="accordion-header">
                     <button class="accordion-button" data-bs-toggle="collapse" data-bs-target="#collapse-1">这里是标题</button>
                 </h2>
-                <div class="accordion accrodion-aollapse collapse show" id="collapse-1">
+                <div class="accordion accordion-collapse collapse show" id="collapse-1">
                     <div class="accordion-body">
                         <p>这里是内容</p>
                     </div>
@@ -7275,11 +7275,11 @@ Bootstrap给`[data-bs-toggle="popover"]`提供了`[data-bs-trigger]`属性，用
 
 ## §3.9 滚动监听插件(`scrollspy.js`)
 
-滚动监听插件文件在`node_modules/bootstrap/js/dist/spyscroll.js`。
+滚动监听插件文件在`node_modules/bootstrap/js/dist/scrollspy.js`。
 
 我们知道，HTML中提供了锚点效果，只需在URL的末尾添加`#...`，就能跳转至对应`[id]`元素所在的位置。Bootstrap提供的滚动监听插件，用于根据滚动条的位置给元素添加属性。
 
-一个导航栏监听一段区域的进度条。被监听的的元素用`[data-bs-spy="scroll"]`声明，并用`[data-bs-target]`指明导航栏，可选`[data-bs-offset]`给定进度条偏移距离。
+一个导航栏监听一段区域的进度条。被监听的元素用`[data-bs-spy="scroll"]`声明，并用`[data-bs-target]`指明导航栏，可选`[data-bs-offset]`给定进度条偏移距离。
 
 ```html
 <!DOCTYPE html>
@@ -7426,7 +7426,7 @@ Toast插件文件在`node_modules/bootstrap/js/dist/toast.js`。
 
 ### §3.12.1 堆叠Toast消息(`.toast-container`)
 
-Boostrap使用`.toast-container`管理多个堆叠的Toast消息。
+Bootstrap使用`.toast-container`管理多个堆叠的Toast消息。
 
 ```html
 <!DOCTYPE html>

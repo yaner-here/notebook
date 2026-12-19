@@ -352,7 +352,7 @@ class BeanA {
     private String name = "BeanA";
     public String getName() { return this.name; }
     public void setName(String name) { this.name = name; }
-    public BeanA() { System.out.println("[BeanA] BeanA consturctor is called."); }
+    public BeanA() { System.out.println("[BeanA] BeanA constructor is called."); }
     public String info() { return String.format("[BeanA] info: name=%s", this.name); }
 }
 
@@ -361,7 +361,7 @@ class BeanB {
     private String name = "BeanB";
     public String getName() { return this.name; }
     public void setName(String name) { this.name = name; }
-    public BeanB() { System.out.println("[BeanB] consturctor is called."); }
+    public BeanB() { System.out.println("[BeanB] constructor is called."); }
     public String info() { return String.format("[BeanB] info: name=%s", this.name); }
 }
 
@@ -375,7 +375,7 @@ class BeanC {
     @Qualifier("beanB")
     private BeanB beanB;
 
-    public BeanC() { System.out.println("[BeanC] consturctor is called."); }
+    public BeanC() { System.out.println("[BeanC] constructor is called."); }
     public void checkInjectedBeans() {
         if (beanA != null) {
             System.out.println("[BeanC] Injected BeanA: " + beanA.info());
@@ -425,14 +425,14 @@ class App {
     }
 }
 /* [AppConfig] constructor is called.
-   [BeanA] BeanA consturctor is called.
-   [BeanB] consturctor is called.
-   [BeanC] consturctor is called.
+   [BeanA] BeanA constructor is called.
+   [BeanB] constructor is called.
+   [BeanC] constructor is called.
    [BeanC] Injected BeanA: [BeanA] info: name=BeanA
    [BeanC] Injected BeanB: [BeanB] info: name=BeanB
    [BeanA] info: name=BeanA
    [ManualBeanA] Creating BeanA instance...
-   [BeanA] BeanA consturctor is called.
+   [BeanA] BeanA constructor is called.
    [BeanA] info: name=ManualBeanA
    [BeanB] info: name=BeanB
    [BeanB] info: name=BeanB */
@@ -451,7 +451,7 @@ class App {
 | `autowire`          | `Autowire.NO`                         | 自动注入方式                                           |
 | `autowireCandidate` | `true`                                | 是否是自动注入的候选Bean                                   |
 | `initMethod`        | `""`                                  | 初始化方法名                                           |
-| `destoryMethod`     | `AbstractBeanDefinition.INFER_METHOD` | 销毁方法名，缺省为`public`的、无形参的、名为`close`或`shutdown`的方法。 |
+| `destroyMethod`     | `AbstractBeanDefinition.INFER_METHOD` | 销毁方法名，缺省为`public`的、无形参的、名为`close`或`shutdown`的方法。 |
 
 Spring框架对`@Configuration`修饰的配置类中的`@Bean`一律认为是单例模式，即每个`@Bean`只能存在一个实例，即使多次调用`@Bean`修饰的方法，也只会返回同一个实例。
 
@@ -484,8 +484,8 @@ Spring提供了以下四种方式指定创建后回调函数和销毁前回调�
 
 - 实现`org.springframework.beans.factory.InitializingBean`和`org.springframework.beans.factory.DisposableBean`接口。
 - 使用`jakarta.annotation.PostConstruct`和`jakarta.annotation.PreDestroy`提供的`@PostConstruct`和`@PreDestroy`注解指定方法。
-- 在XML中使用`<bean class="..." init-method="<CLASS方法名>" destory-method="<CLASS方法名>"`，**需要在`<beans>`中添加`<context:annotation-config/>`开启支持**。
-- 在Java类配置中使用`@Bean(initMethod="<CLASS>方法名", destoryMethod="<CLASS方法名>")`
+- 在XML中使用`<bean class="..." init-method="<CLASS方法名>" destroy-method="<CLASS方法名>"`，**需要在`<beans>`中添加`<context:annotation-config/>`开启支持**。
+- 在Java类配置中使用`@Bean(initMethod="<CLASS>方法名", destroyMethod="<CLASS方法名>")`
 
 这四种方式可以同时存在，Spring会按照以下顺序进行调用：
 
@@ -1114,8 +1114,8 @@ class MyTaskScheduler {
     private final TaskScheduler scheduler;
     @Autowired public MyTaskScheduler(TaskScheduler scheduler) { this.scheduler = scheduler; }
     public void startTask() {
-        Date futrueTime = new Date(System.currentTimeMillis() + 2000);
-        ScheduledFuture<?> futureTask1 = this.scheduler.schedule(new MyTaskScheduleTask("Task 1"), futrueTime);
+        Date futureTime = new Date(System.currentTimeMillis() + 2000);
+        ScheduledFuture<?> futureTask1 = this.scheduler.schedule(new MyTaskScheduleTask("Task 1"), futureTime);
         ScheduledFuture<?> futureTask2 = this.scheduler.scheduleAtFixedRate(new MyTaskScheduleTask("Task 2"), 2000);
         ScheduledFuture<?> futureTask3 = this.scheduler.scheduleWithFixedDelay(new MyTaskScheduleTask("Task 3"), 1000);
     }
@@ -1349,7 +1349,7 @@ Spring的通知类型十分灵活，支持在方法的各个执行阶段进行�
 
 - 前置通知`@Before()`：引用事先定义的切入点或切入点表达式，在切入点执行前抢先一步执行。
 - 后置通知`@AfterReturning()`：若切入点正常返回，则在返回前调用该回调方法。
-- 环绕通知`@Around()`：用于在执行点前后插入逻辑、替换切入点本身的逻辑、替换掉用参数，**效果等价于Python的装饰器**。被该注解修饰的方法的第一个形参必须是`ProceedingJoinPoint`，返回类型就是被拦截方法的返回类型或其父类。
+- 环绕通知`@Around()`：用于在执行点前后插入逻辑、替换切入点本身的逻辑、替换调用参数，**效果等价于Python的装饰器**。被该注解修饰的方法的第一个形参必须是`ProceedingJoinPoint`，返回类型就是被拦截方法的返回类型或其父类。
 - 引入通知`@DeclareParents()`：为Bean添加新的接口。
 
 ### §1.8.4 XML配置代理
@@ -1960,7 +1960,7 @@ public class ShopReadyHealthIndicatorTest {
 
 ### §2.4.3 自定义端点
 
-SpringBoot Acutator提供了`@Endpoint()`系列的注解，允许开发者自定义端点。
+SpringBoot Actuator提供了`@Endpoint()`系列的注解，允许开发者自定义端点。
 
 - `@Endpoint`：既支持HTTP也支持JMX
 - `@JmxEndpoint`：只支持JMX
@@ -2228,7 +2228,7 @@ $ curl "http://127.0.0.1:8080/actuator/metrics/order.summary"
 	}
 ```
 
-Micrometer提供了`LoggingMeterRegistry`，可以将各个度量指标输出到日志系统中（例如ElasticSearch、Logstash、Kibana等）。还可以使用`CompositeMeterRegsitry`，调用其实例的`.add(MeterRegistry)`方法添加多个`LoggingMeterRegistry`。
+Micrometer提供了`LoggingMeterRegistry`，可以将各个度量指标输出到日志系统中（例如ElasticSearch、Logstash、Kibana等）。还可以使用`CompositeMeterRegistry`，调用其实例的`.add(MeterRegistry)`方法添加多个`LoggingMeterRegistry`。
 
 ## §2.5 编译选项
 
@@ -2302,7 +2302,7 @@ PS C:\Users\Yaner\Desktop\Thoughts\javasite> mvn clean package
 
 ## §2.6 自定义SpringApplication
 
-在前文中，我们使用SpringBoot提供的`org.springframework.boot.SpringApplication`提供的静态方法`.run()`运行一个SpringBoot应用。在Spring时代，我们当然可以写一个继承自`SpringAppliation`的子类，然后调用其父类的API。但是在SpringBoot时代，我们有`SpringApplicationBuilder`用于自定义一个SpringBoot应用。
+在前文中，我们使用SpringBoot提供的`org.springframework.boot.SpringApplication`提供的静态方法`.run()`运行一个SpringBoot应用。在Spring时代，我们当然可以写一个继承自`SpringApplication`的子类，然后调用其父类的API。但是在SpringBoot时代，我们有`SpringApplicationBuilder`用于自定义一个SpringBoot应用。
 
 ```java
 public static void main(String[] args) {
@@ -2310,7 +2310,7 @@ public static void main(String[] args) {
 		.sources(TeaApplication.class)
 		.main(TeaApplication.class)
 		.bannerMode(Banner.Mode.OFF)
-		.web(WebApplicatoinType.SERVLET)
+		.web(WebApplicationType.SERVLET)
 		.run(args);
 }
 ```
@@ -2325,7 +2325,7 @@ SpringBoot提供了两种方法来解析命令行参数：
 	- `List<String> getOptionValues(String name)`：返回选项名相同的多个选项值构成的字符串列表
 	- `List<String> getNonOptionsArgs()`：获取非选项类型的命令行参数
 
-在原生Java中，我们常用`System.exit()`指定程序的退出状态（即返回值）。在SpringBoot中，`ExitCodeGenetor`本质上是一个可以直接调用的实例，我们可以定义一系列`@Bean`的返回值为`ExitCodeGenetor`实例（甚至可以是Lambda实例），就能定义SpringBoot应用退出时的返回值逻辑。当开发者调用`SpringApplication.exit()`时，SpringBoot会自动调用`ExitCodeGenetor`实例，得到其返回值，并将其作为`.exit()`的返回值，自动将其传入`System.exit()`完成退出操作。
+在原生Java中，我们常用`System.exit()`指定程序的退出状态（即返回值）。在SpringBoot中，`ExitCodeGenerator`本质上是一个可以直接调用的实例，我们可以定义一系列`@Bean`的返回值为`ExitCodeGenerator`实例（甚至可以是Lambda实例），就能定义SpringBoot应用退出时的返回值逻辑。当开发者调用`SpringApplication.exit()`时，SpringBoot会自动调用`ExitCodeGenerator`实例，得到其返回值，并将其作为`.exit()`的返回值，自动将其传入`System.exit()`完成退出操作。
 
 ```java
 package top.yaner_here.javasite.customer;

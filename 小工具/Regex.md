@@ -446,7 +446,7 @@ if(string =~ m/[a-z]+/i){...}
 
 | 修饰符 | 英文全称                       | 作用                                    |
 | ------ | ------------------------------ | --------------------------------------- |
-| `i`    | Case-insenitive                | 忽略大小写                              |
+| `i`    | Case-insensitive                | 忽略大小写                              |
 | `g`    | Global Match                   | 全局匹配                                |
 | `x`    | Free-form Expression           | 宽松排列（忽略大多数空白字符和`#`注释） |
 | `m`    | Multiline/Enhanced Line Anchor | 多行/增强的行锚点                       |

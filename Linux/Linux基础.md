@@ -298,7 +298,7 @@ top							 //动态显示，按下q退出
 							 //SHR:共享内存
 							 //实际占用内存=RES-SHR
 							 //S:表示运行的状态，S→sleeping→睡眠，R→running→运行
-							 //COMMMAND:进程的名称或对应的路径
+							 //COMMAND:进程的名称或对应的路径
 快捷键:M→按内存占用进行降序排列
 	  P→按CPU占用进行降序排列
 	  1→显示多个CPU的占用情况
@@ -759,7 +759,7 @@ vim /etc/hosts						  //更新FQDN，将新主机名绑定到回环口127.0.0.1
 
 ```shell
 chkconfig --list					  //显示在对应的启动级别下，各项服务的自启动情况
-chkconfig --del 服务名					//删除该服务所有启动级别下的的启动项，并从列表移出
+chkconfig --del 服务名					//删除该服务所有启动级别下的启动项，并从列表移出
 chkconfig --add 服务名					//将服务移入列表，但所有级别下均不能运行
 chkconfig --level 连续的数字 服务名 on   //设置该服务在连续数字对应的启动级别下运行
 chkconfig --level 连续的数字 服务名 off  //设置该服务在连续数字对应的启动级别下关闭
@@ -786,7 +786,7 @@ service ntpd start
 
 防范网络攻击。
 
-- ipatables（Centos 6.x）
+- iptables（Centos 6.x）
 - firewalld（Centos 7.x）
 
 ```
@@ -876,7 +876,7 @@ $$
 	\begin{cases}
 		r&read&可读\\
 		w&write&可写\\
-		x&exucute&可执行\\
+		x&execute&可执行\\
 		-&&没有对应权限\\
 	\end{cases}\\
 \end{cases}
@@ -964,7 +964,7 @@ user1 ALL= /usr/bin/passwd			   //允许user1修改其他账户的密码，包�
 user1 ALL= !/usr/bin/passwd root	   //不允许user1执行passwd root命令
 ```
 
-使用`sudo`指令时需要输入的密码时当前用户的，不是root用户的。
+使用`sudo`指令时需要输入的密码是当前用户的，不是root用户的。
 
 查看普通用户所拥有的特殊权限：`sudo -l`
 
@@ -1288,7 +1288,7 @@ mysql> set names utf8;
 常用的MySql管理工具有B/S架构、C/S架构两类。（B→browser，C→client，S→service）
 
 - B/S：phpMyAdmin
-- C/S：navicat、mysql workbrach（体积过大）
+- C/S：navicat、MySQL Workbench（体积过大）
 
 允许MySql远程登录：
 

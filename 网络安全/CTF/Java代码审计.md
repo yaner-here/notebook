@@ -13,7 +13,7 @@ class URLConstructor{
         // URL(String protocol, String host, int port, String file)
         URL url2 = new URL("http","www.baidu.com",80,"/index.html");
 
-		// URL(String protocal, String host, String file)
+		// URL(String protocol, String host, String file)
         URL url3 = new URL("http","www.baidu.com","/index.html");
 
 		// URL(URL context, String spec)

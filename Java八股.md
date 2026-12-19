@@ -918,7 +918,7 @@ MySQL的可重复读隔离级别可以很大程度上避免幻读：
 1. 快照读：`A快照读 -> B插入 -> A更新 -> A快照读`，两次`A快照读`的结果不一样。
 2. 当前读：`A快照读 -> B插入 -> A当前读`，`A快照读`与`A当前读`的结果不一样。
 
-解决方法：开启事务后，马上执行当前读（`SELECT ... FOR UPDATE`），给二级索引加上临键锁，避免其他事务**插入**记录；给主键索引加上行锁，避免避免其他事务**删除**记录。
+解决方法：开启事务后，马上执行当前读（`SELECT ... FOR UPDATE`），给二级索引加上临键锁，避免其他事务**插入**记录；给主键索引加上行锁，避免其他事务**删除**记录。
 
 ### 对于(非)唯一索引等值查询/范围查询，会加哪些行级锁？
 
@@ -1055,7 +1055,7 @@ InnoDB的数据页大小由`innodb_page_size`决定，默认为`16KB`。
 
 ### 二级索引有MVCC快照吗？（面试鸭）
 
-没有。二级索引不包含`transction_id`和`roll_pointer`，但是包含最后修改当前索引页的事务ID`page_max_trx_id`。如果当前事务ID大于`page_max_trx_id`则判定可见，如果当前事务ID小于等于`page_max_trx_id`或标记为已删除，则覆盖索引失效，需要回表通过前面的流程来判定是否可见。
+没有。二级索引不包含`transaction_id`和`roll_pointer`，但是包含最后修改当前索引页的事务ID`page_max_trx_id`。如果当前事务ID大于`page_max_trx_id`则判定可见，如果当前事务ID小于等于`page_max_trx_id`或标记为已删除，则覆盖索引失效，需要回表通过前面的流程来判定是否可见。
 
 ### `VARCHAR(10)`和`VARCHAR(100)`的区别是什么？（面试鸭）
 
@@ -1117,7 +1117,7 @@ MySQL是关系型数据库，设计的初衷是存储结构化数据，而不是
 # §8 Redis
 
 被抛弃的问题：
-- 介绍Redis集群模式使用的通信协议Goosip（小林Coding）
+- 介绍Redis集群模式使用的通信协议Gossip（小林Coding）
 - 为什么Redis集群模式的哈希槽是16384？（小林Coding）
 
 ### Memcached与Redis的区别是什么？
@@ -1225,7 +1225,7 @@ Redis 6.0以后，网络IO部分改成了多线程，因为随着硬件性能的
 
 性能优化：
 - Singleflight模式：每个客户端只派出一个线程去竞争Redis分布式锁，减少竞争压力。
-- 本地锁交接：将线程持有的分布式所直接交给另一个线程，节省网络开销。引入了本地状态，模糊了一致性边界，极端情况下宕机会导致锁泄漏，只能依靠锁过期自动释放。
+- 本地锁交接：将线程持有的分布式锁直接交给另一个线程，节省网络开销。引入了本地状态，模糊了一致性边界，极端情况下宕机会导致锁泄漏，只能依靠锁过期自动释放。
 - 数据库乐观锁：结合版本号竞争更新，需要控制MySQL并发数量，减少竞争压力。
 - 一致性哈希做负载均衡：映射到唯一的Redis实例，问题从分布式退化为单机。
 
@@ -1326,8 +1326,8 @@ Kafka通过主写主读的分区实现了负责均衡。每个Broker都有生产
 
 一个Kafka集群的Broker中，有且仅有一个Broker称为控制器。
 作用：
-1. 某个Parition的Leader副本宕机时，选举新的Leader副本。
-2. 某个Parition的ISR集合发生变化时，通知Broker更新元数据
+1. 某个Partition的Leader副本宕机时，选举新的Leader副本。
+2. 某个Partition的ISR集合发生变化时，通知Broker更新元数据
 3. 某个Topic的Partition数量发生变化时，负责Partition重分配。
 
 选举过程：使用ZooKeeper的分布式锁，抢占`brokerid`成为控制器，使用`controller_epoch`作为版本号做CAS乐观锁。
@@ -1345,7 +1345,7 @@ Kafka通过主写主读的分区实现了负责均衡。每个Broker都有生产
 
 > 使用本地消息表。
 > 1. 创建订单的事务提交时，订单状态为`NEW`，发送MQ`库存-topic`和本地消息表的`NEW`。这时的MQ可能宕机。
-> 2. 扣减库存监听`库存-topic`，事务提交时，发送MQ`库存结果-tpoic`的`SUCCESS`或`FAILED`。
+> 2. 扣减库存监听`库存-topic`，事务提交时，发送MQ`库存结果-topic`的`SUCCESS`或`FAILED`。
 > 3. 消息恢复系统一方面监听MQ`库存结果-topic`，发送更改本地消息表的订单状态为`CONFIRMED`/`FAILED`，另一方面用定时任务取出本地消息表中的`FAILED`订单，然后再发一遍MQ`库存-topic`的`NEW`进行重试，发送成功后更新本地消息表的订单状态为`SENT`。
 
 ### Redis/ZooKeeper/Etcd都是分布式KV数据库，它们之间有什么区别？
@@ -1513,7 +1513,7 @@ class Singleton {
 
 > 如何保证分布式锁的安全性？
 > 
-> 基于Redission的实现，保证强一致性：
+> 基于Redisson的实现，保证强一致性：
 > 1. 线程A以`SETNX UUID_线程ID EX 一段时间`作为Key添加Red Lock，保证只有自己才能释放锁，也防止Master宕机后不释放锁。
 > 2. Red Lock等待超过半数的Redis实例从Master同步成功后，才判定从Redis集群获取了锁。
 > 3. 设置Watch Dog，若线程A仍运行则每隔10秒刷新一次过期时间，保证锁不会被提前释放。
@@ -1736,7 +1736,7 @@ LLM训练完毕后的参数是固定的，预训练的知识只有通过微调�
 防止语义缺失：
 1. 使用**滑动窗口切块**或**语义切块**。
 2. 召回Chunk时加载其它相邻的Chunk。
-3. Anthoripic提出`[Embed(LLM(局部,全文)), Embed(局部)]`的Embedding设计方案，保留Chunk在文档中的位置信息。
+3. Anthropic提出`[Embed(LLM(局部,全文)), Embed(局部)]`的Embedding设计方案，保留Chunk在文档中的位置信息。
 
 ### RAG如何避免幻觉？
 
@@ -1773,7 +1773,7 @@ LLM训练完毕后的参数是固定的，预训练的知识只有通过微调�
 - 比如DANN，它提出了一个假设，就是某个聚类的边界不一定是标准的球形，它有可能在某些方向上进行拉伸，那么传统的欧几里得距离就不太适用了，我们需要重新选一个新的距离计算方式。比如如果这个聚类在某个方向上进行拉伸，那么我们在计算距离的时候，也要把这个拉伸的效果抵消掉。然后用这个新的距离计算方式做后续的KNN迭代运算。
 - 比如VKNN，它认为数据点分布密集的地方，更有可能有更多的类，所以加大这里的K值，反之遇到数据点分布稀疏的地方，就不用分配那么多的K值。
 
-但是这些都是将近10年前的工作了，我试过之后发现效果都不太理想。因为现在的大模型特征维度太高了，之前工作的很多假设都不成立。比如说，现在的聚类几乎不太可能是球形了，反而更像是瑞士卷这种不规则形状，我知道后续有些机器学习研究方向专门研究这种流型，但是感觉模型过于复杂了。再比如数据点密集的地方，其实不一定对应着更多的类，也有可能是数据抽样的时候本身就不均匀，例如网络上合法网站的数量一定远大于非法网站的数量，它有一个长尾分布的趋势，我们需要为那些极端的违法情况做细分，而不是对常见的合法情况做细分。**所以我排除了这种思路**。
+但是这些都是将近10年前的工作了，我试过之后发现效果都不太理想。因为现在的大模型特征维度太高了，之前工作的很多假设都不成立。比如说，现在的聚类几乎不太可能是球形了，反而更像是瑞士卷这种不规则形状，我知道后续有些机器学习研究方向专门研究这种流形，但是感觉模型过于复杂了。再比如数据点密集的地方，其实不一定对应着更多的类，也有可能是数据抽样的时候本身就不均匀，例如网络上合法网站的数量一定远大于非法网站的数量，它有一个长尾分布的趋势，我们需要为那些极端的违法情况做细分，而不是对常见的合法情况做细分。**所以我排除了这种思路**。
 
 回想一下，我们选择K值的最终目的是让机器审核的结果更准确，那么我们直接从审核的业务指标入手。
 
@@ -1795,7 +1795,7 @@ Embedding侧重于检索两端文本的语义是否相似，Rerank侧重于判�
 
 比较知名的Reranker有BGE-Reranker和Qwen3-Reranker两个系列，我的体验是在0.8B这个量级下，BGE-Reranker还是有点按照出现的高频词做匹配，而Qwen3-Reranker效果要更好一些。例如给定一条审核规则：`网站不得出现赌博信息`，现在有个网站的内容是：`警方严厉打击网络赌博犯罪`，BGE-Ranker一看，有`网络赌博`，判定的相似分数会偏高。现在有另外一个网站的内容是：`在线菠菜，首次充值返点50%`，BGE一看，它识别不出`菠菜`是`博彩`谐音，不知道`返点`描述的是线上赌场的代理。所以在中文审核场景下，它的能力是不太理想的。而Qwen3-Reranker就可以更深层次地理解语义信息，这类误判的情况会少很多。
 
-我是用的模型是Qwen3-Reranker-0.8B，占用显存很少(≈1GB)。而且`30`多条审核依据加起来也才2K Token，对于几千Token的Context长度来说也是绰绰有余的。
+我使用的模型是Qwen3-Reranker-0.8B，占用显存很少(≈1GB)。而且`30`多条审核依据加起来也才2K Token，对于几千Token的Context长度来说也是绰绰有余的。
 
 ### 如何选择Reranker的阈值？
 
@@ -2087,7 +2087,7 @@ Hermes会创建后台任务自动回顾历史对话记录——判断其是否�
 **上下文压缩**：
 1. **微压缩**：每次对话前都会执行一次微压缩。执行预先制定的规则来清理陈旧的、大块的工具输出结果，例如`read`、`write`、`bash`、`websearch`等等，只清理白名单的工具输出结果。
 2. **自动压缩**：当Context上下文长度触发阈值的时候执行一次自动压缩（大约`90%~95%`），发送到LLM得到压缩结果。
-3. **会话记忆压缩**：直接接使用已经积累的会话记忆作为摘要。这种压缩是渐进式的，不会像传统压缩那样一次性替换所有消息。
+3. **会话记忆压缩**：直接使用已经积累的会话记忆作为摘要。这种压缩是渐进式的，不会像传统压缩那样一次性替换所有消息。
 三层压缩机制渐进式降级，每一级压缩损失的信息越来越高。而且它在压缩时保证不会切断一段连续的`tool_use`和`tool_result`。最大程度地保证了信息的传递。
 
 ### 你们部门是如何使用AI来提效的？你觉得AI最终会发展成什么样子，你的展望是什么？
@@ -2256,7 +2256,7 @@ SkillOpt-sleep的流程是：
 [OpenVIking](https://github.com/volcengine/OpenViking)是**字节-火山引擎**开源的一个Agent Memory中间件，按照Memory概括等级从低到高分为L2/L1/L0。
 
 存储过程：
-1. 提取Trace，创建`viking://user/<USER>/sessions/{SESSION}`根目录，按照`./hisotry/<ARCHIVE>/`进行切Chunk存档，发送到第2步的任务队列。
+1. 提取Trace，创建`viking://user/<USER>/sessions/{SESSION}`根目录，按照`./history/<ARCHIVE>/`进行切Chunk存档，发送到第2步的任务队列。
 
 | 文件               | 级别         | 含义                                               |
 | :--------------- | :--------- | :----------------------------------------------- |
@@ -2282,7 +2282,7 @@ SkillOpt-sleep的流程是：
 
 召回过程：
 1. 使用用户`messages[-1]`做显式召回，或`.overview.md[:30000]` + `messages[-5:]`做意图召回，得到`query`字符串并发起召回请求。
-2. **首次召回**：查找L0/L1层记忆。做Dense Embedding + Sparse Embdding召回，得到10个可能相关的目录，使用Rerank做重排得到每个目录的权重分数$x_1$，放入优先队列中做BFS，对L2文档做Dense Embedding + Sparse Embdding得到权重分数$x_2$。记L2文档的总访问量为$n$，上次访问距离了$t$天，是否是其它用户的记忆$\mathbb{1}_{others}$，按照$\mathcal{L}_1 = \alpha \cdot x_1 + (1-\alpha)\cdot x_2 + \beta\cdot\sigma(\log{(1+h)}\times e^{-kt}) - \gamma\cdot\mathbb{1}_{\mathrm{others}}$对L2文档排序。
+2. **首次召回**：查找L0/L1层记忆。做Dense Embedding + Sparse Embedding召回，得到10个可能相关的目录，使用Rerank做重排得到每个目录的权重分数$x_1$，放入优先队列中做BFS，对L2文档做Dense Embedding + Sparse Embedding得到权重分数$x_2$。记L2文档的总访问量为$n$，上次访问距离了$t$天，是否是其它用户的记忆$\mathbb{1}_{others}$，按照$\mathcal{L}_1 = \alpha \cdot x_1 + (1-\alpha)\cdot x_2 + \beta\cdot\sigma(\log{(1+h)}\times e^{-kt}) - \gamma\cdot\mathbb{1}_{\mathrm{others}}$对L2文档排序。
 3. **最终召回**：对Query进行改写，对**首次召回**的L2文档按桶分类，两者做笛卡尔积，重复**首次召回**的操作得到$\mathcal{L}_2$及其**最终召回**的L2文档。每次召回都有一个Token预算，外层贪心地注入$\mathcal{L}$分数更大的记忆，内层贪心地保证单条记忆不能超过总Token预算值的一半，如果超过了则按顺序`full->overview->abstract->uri`依次降级。最终跨Agent Trace Turn去重后按记忆类型分桶取前几名，防止一种记忆类型垄断召回结果，防止同一条记忆在Agent Trace Turn中被多次召回浪费上下文。
 
 首次召回作为索引，缩小后续的召回范围。最终召回使用Query改写召回更符合语义的记忆，保证记忆经过去重，且记忆种类分布均匀。**两者缺一不可**。
@@ -2316,7 +2316,7 @@ SkillOpt-sleep的流程是：
 
 LangChain/LangGraph/DeepAgents都是同一个组织开源的项目。
 
-**LangChain**：把大模型编排成一条链，链上可以有分支，运行起来是一个线性的的有向无环图。适合开发面向过程的任务，例如RAG。
+**LangChain**：把大模型编排成一条链，链上可以有分支，运行起来是一个线性的有向无环图。适合开发面向过程的任务，例如RAG。
 - LangChain的问题在于，它的想法是好的：把代码细节通过抽象封装起来，用更少的代码来实现相同的功能，但是经常在抽象之上再使用抽象，导致理解和调试起来难度很大。例如Prompt模版，大多数的Agent都是直接使用`f-string`或者现成的模版引擎（例如`Jinja2`）；但是在LangChain里面，我们有`BaseMessagePromptTemplate`作为基类，继承一个`BaseMessageStringPromptTemplate`专门用于字符串Prompt模版，然后针对`system`、`user`、`model`的回答分别继承了`SystemMessagePromptTemplate`、`HumanMessagePromptTemplate`、`AIMessagePromptTemplate`。
 - 一个Chain会包含以下环节：首先是`PromptTemplate`节点做模板替换构建Prompt，如果涉及到RAG则还有`Retriever`节点，输入到`Model`节点中请求LLM，最后交给`OutputParser`节点做格式化输出。这中间还可以增加一些`Runnable`或`RunnableParallel`执行自定义流程。
 - LangChain社区之前对`可观测性`、`Flux流式响应`这些功能的支持也很不理想。
@@ -2356,7 +2356,7 @@ LangChain/LangGraph/DeepAgents都是同一个组织开源的项目。
 		- 命令（`bash`，可配置Sandbox实现、可启用Hot Bash模式(即绕过Sandbox在宿主机中执行bash)）
 		- 记忆（`memory_search`/`memory_add`/`memory_update`/`memory_delete`，可配置Memory实现）
 		- 代办（`write_todos`，需开启`is_plan_mode=true`）
-		- DeerFlow（`present_files`交付文件、`list_upload_files`查看上传文件、`ask_clarification`请求用户补充信息、`view_image`调用VLM解释图片、`list/cancel_background_task`执行MCP后台任务、`skill_manage`Skill自进化、`invoke_acp_agent`调用其它Agent运行时、`task`子Agent(需要开启`subagent_enabled=true`)、`batch_task`/`batch_status`/`cancel_batch`*Durable SubAgent Batch*、`setup/update_agent`专用于*Bootstrap Agnet*）。
+		- DeerFlow（`present_files`交付文件、`list_upload_files`查看上传文件、`ask_clarification`请求用户补充信息、`view_image`调用VLM解释图片、`list/cancel_background_task`执行MCP后台任务、`skill_manage`Skill自进化、`invoke_acp_agent`调用其它Agent运行时、`task`子Agent(需要开启`subagent_enabled=true`)、`batch_task`/`batch_status`/`cancel_batch`*Durable SubAgent Batch*、`setup/update_agent`专用于*Bootstrap Agent*）。
 	- 主Agent的内置Skills。每个Skills都有相关的Tool清单，取近期加载Skills的滑动窗口，将工具清单动态的加入到Agent中，保证多个Skills协同工作。为了避免Tool无限膨胀，故引入滑动窗口机制。
 		- `deep-research`：通用网络深度调研
 		- `systematic-literature-review`：系统性的arXiv学术论文综述
@@ -2377,7 +2377,7 @@ LangChain/LangGraph/DeepAgents都是同一个组织开源的项目。
 	- 主Agent的内置Middleware：
 		1. 安全：
 			- `InputSanitizationMiddleware`/`ToolResultSanitizationMiddleware`：对用户输入/工具返回的`<>`做HTML转义，防止伪造`<system-reminder>`之类的标签。
-			- `GuardrailMiddleware`：根据Agent权限拦截Tool调用，防止外界恶意伪造Tool调用。例如普通用户无法调用`update_agnet`工具。
+			- `GuardrailMiddleware`：根据Agent权限拦截Tool调用，防止外界恶意伪造Tool调用。例如普通用户无法调用`update_agent`工具。
 			- `SandboxAuditMiddleware`：审计沙盒中的`bash`工具调用。命令不得为空，不得过长，不得包含`\0`。用正则表达式匹配并阻断`rm`/`dd`/`eval`/`base64 -d`等高危命令。
 			- `SystemMessageCoalescingMiddleware`：OpenAI允许`messages`包含多个`role="system"`，为防止其它厂商不兼容，故合并成一个System Prompt。
 		2. 单Agent稳定性：
@@ -2393,7 +2393,7 @@ LangChain/LangGraph/DeepAgents都是同一个组织开源的项目。
 			- `SkillActivationMiddleware`/`SkillToolPolicyMiddleware`：加载Skill，及其`frontmatter`中允许使用的工具。
 			- `TodoMiddleware`：提供`write_todos`工具。如果Agent结束Loop，但Todo未全部完成，则主动发起请求提醒Agent。最多提醒两次，防止Agent无法完成某项任务而死循环。
 			- `MemoryMiddleware`：Agent Loop结束后，把`messages[]`放入异步队列用于提取Memory。
-	- Agent包括Prompt/LLM模型/Tool组限制/Skill白名单/允许使用的子Agent类型/自定义Middleware/checkpointer/store。调用`agent.astream()`执行图。如果Thread存在Goal，还会运行Goal Evaluator，若Eval存在问题(`satisfied=false`)，则生成得到Continuation，再次执行`agent.astream(continuation_input)`。Worker获取`agent.astrem() -> AsyncIterator`，通过`async for ...`消费LangGraph的事件流，通过DeerFlow的`StreamBridge`模块推送到前端。
+	- Agent包括Prompt/LLM模型/Tool组限制/Skill白名单/允许使用的子Agent类型/自定义Middleware/checkpointer/store。调用`agent.astream()`执行图。如果Thread存在Goal，还会运行Goal Evaluator，若Eval存在问题(`satisfied=false`)，则生成得到Continuation，再次执行`agent.astream(continuation_input)`。Worker获取`agent.astream() -> AsyncIterator`，通过`async for ...`消费LangGraph的事件流，通过DeerFlow的`StreamBridge`模块推送到前端。
 	- 主Agent只负责规划执行流程——通过`task`工具创建子Agent并发地执行任务，并验证其输出的结论，必要时亲自下场检验结论冲突之处。子Agent移除了`task`工具防止再次创建子Agent，移除了`ask_clarification`工具防止直接向用户提问，移除了`present_files`防止交付文件，令`checkpointer=false`不支持恢复。一次LLM Call相应最多创建3个子Agent，一个主Agent最多创建6个子Agent，每个Worker最多并发执行3个子Agent，任务队列长度为64。
 ```json
 {
@@ -2426,7 +2426,7 @@ LangChain/LangGraph/DeepAgents都是同一个组织开源的项目。
 DeepAgents使用底层的LangGraph作为编排框架。类似的，DeepSeek Harness使用Cordis作为编排框架。我的使用体验是，这两者在设计理念上有很大的不同。
 - LangGraph有两种编排方式。第一种是手动创建图和边，编排DAG，整个图共享一个字典`State`作为全局状态；第二种是按照Hook的事件，把对应的Middleware编排成串行责任链，做日志、审核、数据格式化。
 - Cordis的理念是“一切皆插件”。MCP工具可以是插件，前端统计看板可以是插件，Agent Loop本身也可以是插件。
-  一个插件启用时会申请资源，然后向`ctx`注册插件功能，卸载时会执行析构函数去释放资源。对于服务插件来说DeepSeek Harness支持定义和实现的解耦——定义的抽象类作为Defination，继承的实现类作为Provider，下游消费者只需引用抽象类就能实现依赖注入。Cordis有三种编排方式，第一种是在插件内部的`inject: string[]`中声明引用其它插件，在插件代码内调用其它插件，Cordis会解析它们之间的依赖关系，并自动构建一个DAG，当插件发生热加载时，就把下游受影响的插件一并热加载。第二种是按照订阅者模式的Channel名称，把对应的`ctx.on()`事件监听回调函数编排成串行责任链或并行图，这一点类似于Spring AOP对弱共性做解耦，Cordis也通过订阅者模式做解耦。
+  一个插件启用时会申请资源，然后向`ctx`注册插件功能，卸载时会执行析构函数去释放资源。对于服务插件来说DeepSeek Harness支持定义和实现的解耦——定义的抽象类作为Definition，继承的实现类作为Provider，下游消费者只需引用抽象类就能实现依赖注入。Cordis有三种编排方式，第一种是在插件内部的`inject: string[]`中声明引用其它插件，在插件代码内调用其它插件，Cordis会解析它们之间的依赖关系，并自动构建一个DAG，当插件发生热加载时，就把下游受影响的插件一并热加载。第二种是按照订阅者模式的Channel名称，把对应的`ctx.on()`事件监听回调函数编排成串行责任链或并行图，这一点类似于Spring AOP对弱共性做解耦，Cordis也通过订阅者模式做解耦。
 
 我曾经做过一个DeepSeek Harness的插件，主要是辅助我科研用，去自动整理我和Agent对话过程中提到的一些论文和Idea。监听`ctx.on("session/event")`事件，后台异步维护本次会话中的论文和Idea，Emit一个`ctx.on("paper/update")`事件存储到SQLite中。 后来发现市面上的文献管理软件都跟进了这些功能，而且比我做的还完善，比如我现在用的是Zotero MCP，这个插件就没有继续做下去。
 
@@ -2486,9 +2486,9 @@ DeepAgents使用底层的LangGraph作为编排框架。类似的，DeepSeek Harn
 ### LLM后训练的方法有哪些？SFT/RLHF/DPO的定义/优缺点是什么？
 
 - SFT（监督微调，Supervised Fine-Tuning）：用输入输出对进行训练，提升模型在特定任务上的准确性，依赖于交叉熵损失。优点是训练速度快，能稳定收敛。缺点是在其它任务上通常会出现明显的降智。
-- PEFT（高效参数微调，Parameter-Efficient Fine-Tuning）：在SFT的基础上，冻结大部分参数，只训练一小部分参数。例如LoRA，它假设模型参数的变化值是一个低秩矩阵，于是可以分解成两个较小矩阵的成绩。优点是训练成本低，能即插即用。缺点是对于复杂推理任务的效果并不好，只适合微调语言风格和输出格式。
-	- RLHF（人类反馈强化学习，Erinforcement Learning from Human Feedback）：收集人类对于若干回答的喜好排名，用这些数据训练一个奖励模型来预测人类的偏好，最后用这个奖励模型来训练大模型。优点是让模型学会承认不确定性，提高安全性和人性化程度，缺点是需要大规模人工高质量标注，训练流程长、成本高，不容易收敛，容易出现Reward Hacking问题。
-- DPO（直接偏好优化，Direct Perference Optimization）：收集人类对于若干回答的喜好排名，直接微调大模型，更偏向于输出偏好的答案，依赖于分类损失。在SFT和RLHF之间取得了平衡。
+- PEFT（高效参数微调，Parameter-Efficient Fine-Tuning）：在SFT的基础上，冻结大部分参数，只训练一小部分参数。例如LoRA，它假设模型参数的变化值是一个低秩矩阵，于是可以分解成两个较小矩阵的乘积。优点是训练成本低，能即插即用。缺点是对于复杂推理任务的效果并不好，只适合微调语言风格和输出格式。
+	- RLHF（人类反馈强化学习，Reinforcement Learning from Human Feedback）：收集人类对于若干回答的喜好排名，用这些数据训练一个奖励模型来预测人类的偏好，最后用这个奖励模型来训练大模型。优点是让模型学会承认不确定性，提高安全性和人性化程度，缺点是需要大规模人工高质量标注，训练流程长、成本高，不容易收敛，容易出现Reward Hacking问题。
+- DPO（直接偏好优化，Direct Preference Optimization）：收集人类对于若干回答的喜好排名，直接微调大模型，更偏向于输出偏好的答案，依赖于分类损失。在SFT和RLHF之间取得了平衡。
 - GRPO（群体相对策略优化，Group Relative Policy Optimization）：给定一个Prompt，由大模型生成若干个不同的回答，交给奖励模型打分，以此为依据做DPO。
 
 一般来说，先SFT提高模型回答准确率（快速落地），再RLHF降低模型回答有害率（用于高风险合规场景），最后用DPO来迅速更新模型知识。

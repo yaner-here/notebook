@@ -600,7 +600,7 @@ $ go run main.go
 
 ### §1.8.3 可变参数
 
-可变参数指的是零个或多个相同残星的形参，可以在数据类型之前添加`...`前缀来声明，它必须是最后一个参数。
+可变参数指的是零个或多个相同类型的形参，可以在数据类型之前添加`...`前缀来声明，它必须是最后一个参数。
 
 ```go
 package main
@@ -1149,7 +1149,7 @@ func main() {
 
 ### §1.11.6 错误包装与错误解包装
 
-由于自定义错误本质上是结构体，因此我们可以在结构体字段设置新的错误，这种操作成为错误包装，逆操作称为错误解包装。需要用到`errors.Unwarp(error)`函数，它要求传入的`error`必须实现了`Unwrapper`接口中的`Unwrap() error`方法，否则会返回`nil`。这个接口不在`errors`库中定义，需要我们自己定义。
+由于自定义错误本质上是结构体，因此我们可以在结构体字段设置新的错误，这种操作成为错误包装，逆操作称为错误解包装。需要用到`errors.Unwrap(error)`函数，它要求传入的`error`必须实现了`Unwrapper`接口中的`Unwrap() error`方法，否则会返回`nil`。这个接口不在`errors`库中定义，需要我们自己定义。
 
 ```go
 package main
@@ -1160,7 +1160,7 @@ import (
 )
 
 type Unwrapper interface {
-    Unwarp()
+    Unwrap()
 }
 
 type AError struct { err error }
@@ -1877,7 +1877,7 @@ $ go test
 	FAIL    demo    0.003s
 ```
 
-我们将测试函数中的`testing.*T`直接传给测试辅助函数的形参`testing.TB`，并在首行调用`tesing.TB.Helper()`，就能在测试的报错信息中忽略测试辅助函数的存在。
+我们将测试函数中的`testing.*T`直接传给测试辅助函数的形参`testing.TB`，并在首行调用`testing.TB.Helper()`，就能在测试的报错信息中忽略测试辅助函数的存在。
 
 ```shell
 $ cat main_test.go
@@ -1919,7 +1919,7 @@ $ go test
 	FAIL    demo    0.001s
 ```
 
-在所有测试均完成后，退出测试流程之前，我们可以使用`testing.TB.Clenaup(func)`注册一个退出事件，常常用于清理资源。**这与`defer`延迟执行的时机并不一样**。
+在所有测试均完成后，退出测试流程之前，我们可以使用`testing.TB.Cleanup(func)`注册一个退出事件，常常用于清理资源。**这与`defer`延迟执行的时机并不一样**。
 
 ```go
 func copyValue(tb testing.TB, n int) int {
@@ -2600,7 +2600,7 @@ func main() {
 		time.Sleep(50 * time.Microsecond)
 		return nil
 	})
-	fmt.Println("[main] Waiting for errgroup.group to be donw ...")
+	fmt.Println("[main] Waiting for errgroup.group to be done ...")
 	err := wg.Wait()
 	fmt.Println("[main] errgroup.group returned.")
 	if err != nil {
@@ -2608,7 +2608,7 @@ func main() {
 	}
 	<-quit
 }
-// [main] Waiting for errgroup.group to be donw ...
+// [main] Waiting for errgroup.group to be done ...
 // [goroutine] Waiting for context to be canceled ...
 // [main] errgroup.group returned.
 // [goroutine] Context canceled.

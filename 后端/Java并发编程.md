@@ -389,7 +389,7 @@ public class JucMain {
 */
 ```
 
-#### §1.3.3.2 `LockSuppor.park()`实现
+#### §1.3.3.2 `LockSupport.park()`实现
 
 `java.util.concurrent.locks.LockSupport.park()`会让当前线程进入一种特殊的阻塞状态。在这种状态下，当前线程已经设置了中断变量，但是之后外界调用其`Thread.interrupt()`时不会触发`InterruptedException`异常，并使得当前线程切换回`RUNNABLE`状态，之后执行后续命令作为中断入口：
 
@@ -1112,7 +1112,7 @@ public class LockSupport {
 
 Java提供了`java.util.concurrent.locks.ReentrantLock`可重入锁，这是一种**独占锁**。当前线程一旦获取可重入锁，之后再调用加锁函数就不会被阻塞，并且让`state++`。同理，调用解锁函数会让`state--`，直到减为`0`才释放锁。
 
-`ReentrantLock`支持公平模式/非公平模式，其构造函数接受一个`boolean`值，表示是否创建一个公平锁。它的实现依赖于`Sync ReetrantLock.sync`初始化为`Sync::FairSync`与`Sync::NonfairSync`的哪一种。
+`ReentrantLock`支持公平模式/非公平模式，其构造函数接受一个`boolean`值，表示是否创建一个公平锁。它的实现依赖于`Sync ReentrantLock.sync`初始化为`Sync::FairSync`与`Sync::NonfairSync`的哪一种。
 
 ```java
 public class ReentrantLock implements Lock, java.io.Serializable {
@@ -1235,7 +1235,7 @@ public class JucMain {
                 lock.lock();
                 System.out.printf("[%s] get lock, stuck in await().\n", Thread.currentThread().getName());
                 countDownLatch.countDown();
-                /* 这一步会释放锁，之后等待被conditionn.signal()/signalAll()唤醒，继续竞争锁 */
+                /* 这一步会释放锁，之后等待被condition.signal()/signalAll()唤醒，继续竞争锁 */
                 try { condition.await(); } catch (InterruptedException e) { throw new RuntimeException(e); }
                 System.out.printf("[%s] recover from await(), release lock.\n", Thread.currentThread().getName());
                 lock.unlock();
@@ -1673,7 +1673,7 @@ public abstract class AbstractQueuedSynchronizer extends AbstractOwnableSynchron
 }
 ```
 
-类似的，AQS使用`AbstractQueuedSynchronized::Node`节点，以链表方式实现队列，提供了配套的CASSetter方法：
+类似的，AQS使用`AbstractQueuedSynchronizer::Node`节点，以链表方式实现队列，提供了配套的CASSetter方法：
 
 ```java
 public abstract class AbstractQueuedSynchronizer extends AbstractOwnableSynchronizer implements Serializable {
@@ -1828,7 +1828,7 @@ public abstract class AbstractQueuedSynchronizer extends AbstractOwnableSynchron
 
 条件队列是一种线程等待调度机制，它将释放锁并等待唤醒的线程放入条件队列中，直到被唤醒后放入等待队列中继续竞争锁。在JDK 1.5之前，只有`wait()/notify()`实现了条件队列。
 
-在JDK 1.5之后，`Lock`接口也提供了条件机制来表示条件队列，由AQS负责实现。其中`Condition`是件队列的实现类，`ConditionObject`是AQS用于管理条件队列的内部类。条件队列由若干条件节点`ConditionNode`组成。每个条件节点具有一个`nextWaiter`指针用于构成链表，而条件队列具有`firstWaiter`和`lastWaiter`用于指向条件队列的头结点和尾节点。
+在JDK 1.5之后，`Lock`接口也提供了条件机制来表示条件队列，由AQS负责实现。其中`Condition`是条件队列的实现类，`ConditionObject`是AQS用于管理条件队列的内部类。条件队列由若干条件节点`ConditionNode`组成。每个条件节点具有一个`nextWaiter`指针用于构成链表，而条件队列具有`firstWaiter`和`lastWaiter`用于指向条件队列的头结点和尾节点。
 
 ```java
 public abstract class AbstractQueuedSynchronizer extends AbstractOwnableSynchronizer implements Serializable {

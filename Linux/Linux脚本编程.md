@@ -216,7 +216,7 @@ MiB Swap:   4096.0 total,   4096.0 free,      0.0 used.  14612.1 avail Mem
 - 第一行显示了系统概况。分别是系统当前时间、运行时长、登录用户数量、最近1/5/15分钟的平均CPU负载。
 - 第二行显示了进程概况。分别是系统进程总数、运行中/休眠中/已停止/已僵化的进程总数。
 - 第三行显示了CPU概况。分别是用户空间（`us`）占用CPU百分比、内核空间（`sy`）占用CPU百分比、用户空间中改变过优先级的进程（`ni`）占用CPU百分比、空闲（`id`）CPU百分比、硬中断（`hi`）占用CPU百分比、软中断（`si`）占用CPU百分比、虚拟化（`st`）占用CPU百分比。
-- 第四行和第五行显示了物理内存/虚拟内存概况。分别是内存总量（`total`）、空闲内存（`free`）、已用内存（`used`）、缓存与缓冲区占用内存（`buff/cahce`）
+- 第四行和第五行显示了物理内存/虚拟内存概况。分别是内存总量（`total`）、空闲内存（`free`）、已用内存（`used`）、缓存与缓冲区占用内存（`buff/cache`）
 - 最后的表格显示了进程概况。
 	- `PID`：当前进程的PID
 	- `USER`：当前进程所属用户的用户名
@@ -474,7 +474,7 @@ $ df -t exfat -t ntfs # 同理可用-t筛选多种文件系统
 针对排序的相关操作，有以下选项可用：
 
 - `-c`/`--check`/`--check=diagnose-first`：输出从首行起，第一行不满足排序规则的信息
-- `--check=quiet`/`--check=slient`：如果不满足排序规则，则返回`1`，反之返回`0`
+- `--check=quiet`/`--check=silent`：如果不满足排序规则，则返回`1`，反之返回`0`
 - `-m`/`--merge`：需要确保`<FILE>+`均已排序，输出其归并排序的结果
 - `-s`/`--stable`：启用稳定排序
 - `-u`/`--unique`：与`-c`合用时表示检查严格排序，不与`-c`合用时重复行只输出一次
@@ -711,7 +711,7 @@ $ useradd -D
 | `-d <HOME_DIR>`      | 指定用户根目录，例如`/home/与用户名不同的名称`      |
 | `-e <EXPIRE_DATE>`   | 用`YYYY-MM-DD`格式指定账户过期日期          |
 | `-f <INACTIVE_DAYS>` | 密码过期多少天后禁用账户，`-1`表示不禁用           |
-| `-g <INTIAL_GROUP>`  | 指定用户登录组的GID或组名                   |
+| `-g <INITIAL_GROUP>`  | 指定用户登录组的GID或组名                   |
 | `-G <GROUP>`         | 指定用户附加组                          |
 | `-k`                 | 与`-m`一起使用，将`/etc/skel/*`复制到用户根目录 |
 | `-m`                 | 创建用户根目录                          |
@@ -827,7 +827,7 @@ $ ls -l
 5. 第四个字段表示该对象的属组名
 6. 第五个字段表示该对象的大小，单位为`Byte`
 7. 第六个字段表示最后修改时间
-8. 第七各字段表示对象名
+8. 第七个字段表示对象名
 
 ### §2.6.2 `umask`
 
@@ -875,7 +875,7 @@ $ ls -l
 - 符号模式（`[ugoa]+[+-=][rwxXstugo]+`）：
 	1. 第一组字符表示`chmod`修改权限的作用对象，其中`u`表示用户、`g`表示用户组、`o`表示其他用户、`a`表示上述三者皆有。
 	2. 第二组字符表示权限的具体更改行为，其中`+`表示增加权限、`-`表示移除权限，`=`表示设置权限。
-	3. 第三组字符表示具体的权限种类，其中`rwx`分别表示读取写入执行、`X`表示当对象是目录或已有执行权限的文件时才允许更改执行权限、`s`表示同时设置SUID和SGID、`t`表示设置粘滞位（Sticky Bit）、`ugo`分表表示设置属主/用户组/其他用户的权限。
+	3. 第三组字符表示具体的权限种类，其中`rwx`分别表示读取写入执行、`X`表示当对象是目录或已有执行权限的文件时才允许更改执行权限、`s`表示同时设置SUID和SGID、`t`表示设置粘滞位（Sticky Bit）、`ugo`分别表示设置属主/用户组/其他用户的权限。
 
 `chmod`提供了`-R`选项用于递归地更改权限。
 
@@ -1193,7 +1193,7 @@ $ lsblk
 | `mkfs.zfs`   | 创建`zfs`文件系统   |
 | `mkfs.btrfs` | 创建`btrfs`文件系统 |
 
-只需以`root`权限，执行`<程序名> <PARITION_PATH>`即可在指定分区上创建文件系统。
+只需以`root`权限，执行`<程序名> <PARTITION_PATH>`即可在指定分区上创建文件系统。
 
 我们可以通过编辑`/etc/fstab`，实现开机自动挂载。
 
@@ -1500,7 +1500,7 @@ $ cat data.txt | sed -f rule.txt
 
 #### §2.9.1.1 替换功能
 
-格式为`s/<PATTERN>/<SUBSTITUDE>/<FLAG>`的`sed`规则用于替换文本。这里的`<FLAG>`有以下选项可用：
+格式为`s/<PATTERN>/<SUBSTITUTE>/<FLAG>`的`sed`规则用于替换文本。这里的`<FLAG>`有以下选项可用：
 
 - `g`（Global）：替换每一个匹配处
 - `p`（Print）：只输出匹配成功且替换后的行文本
@@ -1654,12 +1654,12 @@ $ sed '/Header/{N; s/\n/(换行符)/;}' data.txt
 ```shell
 $ cat data.txt
 	This is a RFC documentation of Ethernet
-	Protocol. Usually, documentattions will
+	Protocol. Usually, documentation will
 	be formatted to fit the limited column
 	size.
 $ sed 'N; s/Ethernet\nProtocol/IPv4\nProtocol/' data.txt
 	This is a RFC documentation of IPv4
-	Protocol. Usually, documentattions will
+	Protocol. Usually, documentation will
 	be formatted to fit the limited column
 	size.
 ```
@@ -1803,7 +1803,7 @@ $ cat data.txt | sed ':start p; s/,//; t start;'
 
 #### §2.9.1.15 正则表达式替换
 
-在形如`/<REGEX>/<SUBSTITUDE>/`的结构中，我们可以在`<SUBSTITUDE>`中使用`&`引用`<REGEX>`匹配的完整部分。
+在形如`/<REGEX>/<SUBSTITUTE>/`的结构中，我们可以在`<SUBSTITUTE>`中使用`&`引用`<REGEX>`匹配的完整部分。
 
 ```shell
 $ echo "Hello World" | sed 's/Hello/"&"/'
@@ -1816,7 +1816,7 @@ $ echo "Hello World" | sed 's/Hello/"&"/'
 
 `gawk`是`awk`的GNU版本，它提供了一个完整的编程环境，因此比`sed`更灵活。其语法为`gawk <OPTIONS>? <PROGRAM> <FILE>`，并且提供了以下常用选项：
 
-- `-F <FILE_SEPERATOR>`：指定用于划分字段的分隔符
+- `-F <FILE_SEPARATOR>`：指定用于划分字段的分隔符
 - `-f <PROGRAM_FILE>`：从`<PROGRAM_FILE>`中读取`gawk`脚本代码
 - `-v <KEY>=<VALUE>`：定义`gawk`脚本中的变量与默认值
 - `-L <LEVEL>`：定义`gawk`的兼容模式与警告级别
@@ -2128,7 +2128,7 @@ Shell会话运行的后台作业，会始终与当前Shell会话绑定在一起�
 
 ### §3.1.3 `nohup`
 
-在钱文忠，我们提到如果退出当前会话，则后台作业也会全部随之退出。`nohup`通过拦截`SIGHUP`信号，实现防止后台作业退出的效果。
+在前文中，我们提到如果退出当前会话，则后台作业也会全部随之退出。`nohup`通过拦截`SIGHUP`信号，实现防止后台作业退出的效果。
 
 与此同时，`nohup`会解除`STDOUT`和`STDERR`与终端会话的联系，将这两个输出流**以追加模式**重定向到`$HOME/nohup.out`或`./nohup.out`。如果有多个`nohup`运行的后台作业，则这些输出信息会混在一起。
 
@@ -2287,7 +2287,7 @@ $ echo ${SHELL}
 | `BASH`                  | 该`bash`会话的`bash`路径                                                 | `/bin/bash`                                                                 | ❌                    | ✔             |
 | `BASH_ALIASES`          | 已启用的、非Shell内置的别名关联数组                                               | 定义`alias ABC="abc"`，则`${BASH_ALIASES[@]}`输出`abc`                            | ❌                    | ✔             |
 | `BASH_ARGC`             | `bash`或脚本启动时的参数个数                                                  | `0`                                                                         | ❌                    | ✔             |
-| `BASH_ARGV`             | `bash`或脚本启动是的参数数组                                                  | `echo ${BASH_ARGV[@]}`                                                      | ❌                    | ✔             |
+| `BASH_ARGV`             | `bash`或脚本启动时的参数数组                                                  | `echo ${BASH_ARGV[@]}`                                                      | ❌                    | ✔             |
 | `BASH_ARCV0`            | `bash`或脚本的文件名                                                      |                                                                             | ❌                    | ✔             |
 | `BASH_CMDS`             | Shell已执行过命令的位置                                                     |                                                                             | ❌                    | ✔             |
 | `BASH_COMMAND`          | 正在或将要执行的命令                                                         |                                                                             | ❌                    | ✔             |

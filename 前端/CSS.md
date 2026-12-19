@@ -289,7 +289,7 @@ ID选择符`*`用于匹配文档中唯一出现的`id`属性。其语法与类�
 
 > 注意：伪类的"串联"不同于传统意义上的链式调用。在链式调用中，每个选择符接受到的实参都是上一个选择符的输出结果，而伪类选择符的"串联"表示每一个伪类选择符的实参都是初始传入的。
 >
-> 例如，`div:first-child:last-child:`表示在所选中的`div`元素中，只有既是`fisrt-child`也是`last-child`的元素才能匹配成功，因此其效果等价于`:only-child`。
+> 例如，`div:first-child:last-child:`表示在所选中的`div`元素中，只有既是`first-child`也是`last-child`的元素才能匹配成功，因此其效果等价于`:only-child`。
 
 ### §1.2.11 伪元素选择符
 
@@ -781,9 +781,9 @@ Content-Language: de-DE
 <body>
     <div class="article">
         <h1>Population Arising Comes To An End In China</h1>
-        <p>This is first paragragh.</p>
-        <p>This is second paragragh.</p>
-        <p>This is third paragragh.</p>
+        <p>This is first paragraph.</p>
+        <p>This is second paragraph.</p>
+        <p>This is third paragraph.</p>
     </div>
 </body>
 </html>
@@ -831,7 +831,7 @@ CSS可以自己生成并插入内容，从而影响HTML文档建立的DOM。
         <p>The second reason is that ...</p>
         <h2>Dangerous consequence</h2>
         <p>Military circuiting is more difficult ...</p>
-        <p>Finacial marketing's pulse will be slower ...</p>
+        <p>Financial marketing's pulse will be slower ...</p>
     </div>
 </body>
 </html>
@@ -10843,7 +10843,7 @@ $$
 蒙版边框也有着相似的一系列属性：
 
 - `mask-border-source`：蒙版边框使用的图像
-- `mask-border-slice`：定义如何裁切原图分，从而用作各边边框
+- `mask-border-slice`：定义如何裁切原图，从而用作各边边框
 - `mask-border-width`：各边边框的宽度
 - `mask-border-outset`：定义蒙版边框与默认边框的距离，确定蒙版边框绘制的位置
 - `mask-border-repeat`：定义蒙版边框图像小于或大于图像切片时的行为

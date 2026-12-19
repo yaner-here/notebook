@@ -6,7 +6,7 @@ jQuery基础教程（第四版） [豆瓣](https://book.douban.com/subject/25733
 
 jQuery是一个著名的面向浏览器运行时的JavaScript框架，涵盖了选择元素、处理时间、样式动画、操作DOM、异步请求、插件扩展等内容。
 
-例如：给`div.box`添加`hightlight`Class类名。使用原生JavaScript较为繁琐：
+例如：给`div.box`添加`highlight`Class类名。使用原生JavaScript较为繁琐：
 
 ```javascript
 window.onload = () => {
@@ -210,7 +210,7 @@ $(document).ready(() => {
 
 #### §1.1.2.10 `:gt()`
 
-`gt()`选择符龝选择大于等于指定序号的所有元素（从`0`开始）。该自定义选择符从`3.4`版本起被抛弃，推荐使用`.slice(n+1)`。
+`gt()`选择符选择大于等于指定序号的所有元素（从`0`开始）。该自定义选择符从`3.4`版本起被抛弃，推荐使用`.slice(n+1)`。
 
 #### §1.1.2.11 `:has()`
 
@@ -822,7 +822,7 @@ $('a:contains(Notice)')
 ```
 
 #### §1.1.3.26 `.parentsUntil()`
-`.parentsUntil()`用于用于递归地获取父元素、父元素的父元素等，直到遇到符合条件的元素为止。
+`.parentsUntil()`用于递归地获取父元素、父元素的父元素等，直到遇到符合条件的元素为止。
 
 ```typescript
 .parentsUntil([selector: Selector], [filter: Selector])
@@ -1245,7 +1245,7 @@ div_click(){
           if($(event.target).is('子元素')){
           	// 子元素代码
               event.stopPropagation();
-          }else if($(event.taget).is('父元素')){
+          }else if($(event.target).is('父元素')){
   			// 父元素代码
           }
       });
@@ -1393,7 +1393,7 @@ $(...).off(事件名)
 	queue: Boolean | String = true,
 	specialEasing: PlainObject[<CSSs属性>],
 	step: Function(now: Number, tween: Tween),
-	progress: Function(animation: Promise, progess: Number, remainingMs: Number),
+	progress: Function(animation: Promise, progress: Number, remainingMs: Number),
 	complete: Function,
 	start: Function(animation: Promise),
 	done: Function(animation: Promise, jumpedToEnd: Boolean),
@@ -1411,7 +1411,7 @@ $(...).off(事件名)
 	queue: Boolean | String = true,
 	specialEasing: PlainObject[<CSSs属性>],
 	step: Function(now: Number, tween: Tween),
-	progress: Function(animation: Promise, progess: Number, remainingMs: Number),
+	progress: Function(animation: Promise, progress: Number, remainingMs: Number),
 	complete: Function,
 	start: Function(animation: Promise),
 	done: Function(animation: Promise, jumpedToEnd: Boolean),
@@ -1428,7 +1428,7 @@ $(...).off(事件名)
 	queue: Boolean | String = true,
 	specialEasing: PlainObject[<CSSs属性>],
 	step: Function(now: Number, tween: Tween),
-	progress: Function(animation: Promise, progess: Number, remainingMs: Number),
+	progress: Function(animation: Promise, progress: Number, remainingMs: Number),
 	complete: Function,
 	start: Function(animation: Promise),
 	done: Function(animation: Promise, jumpedToEnd: Boolean),
@@ -1503,7 +1503,7 @@ $(...).off(事件名)
 	queue: Boolean | String = true,
 	specialEasing: PlainObject[<CSS属性>],
 	step: Function(now: Number, tween: Tween),
-	progress: Function(animation: Promise, progess: Number, remainingMs: Number),
+	progress: Function(animation: Promise, progress: Number, remainingMs: Number),
 	complete: Function(),
 	start: Function(animation: Promise),
 	done: Function(animation: Promise, jumpedToEnd: Boolean),
@@ -1520,7 +1520,7 @@ $(...).off(事件名)
 	queue: Boolean | String = true,
 	specialEasing: PlainObject[<CSS属性>],
 	step: Function(now: Number, tween: Tween),
-	progress: Function(animation: Promise, progess: Number, remainingMs: Number),
+	progress: Function(animation: Promise, progress: Number, remainingMs: Number),
 	complete: Function(),
 	start: Function(animation: Promise),
 	done: Function(animation: Promise, jumpedToEnd: Boolean),
@@ -1594,7 +1594,7 @@ $(...).off(事件名)
 	queue: Boolean | String = true,
 	specialEasing: PlainObject[<CSS属性>],
 	step: Function(now: Number, tween: Tween),
-	progress: Function(animation: Promise, progess: Number, remainingMs: Number)
+	progress: Function(animation: Promise, progress: Number, remainingMs: Number)
 	complete: Function,
 	start: Function(animation: Function),
 	done: Function(animation: Promise, jumpedToEnd: Boolean),
@@ -1611,7 +1611,7 @@ $(...).off(事件名)
 	queue: Boolean | String = true,
 	specialEasing: PlainObject[<CSS属性>],
 	step: Function(now: Number, tween: Tween),
-	progress: Function(animation: Promise, progess: Number, remainingMs: Number)
+	progress: Function(animation: Promise, progress: Number, remainingMs: Number)
 	complete: Function,
 	start: Function(animation: Function),
 	done: Function(animation: Promise, jumpedToEnd: Boolean),
@@ -1628,7 +1628,7 @@ $(...).off(事件名)
 	queue: Boolean | String = true,
 	specialEasing: PlainObject[<CSS属性>],
 	step: Function(now: Number, tween: Tween),
-	progress: Function(animation: Promise, progess: Number, remainingMs: Number)
+	progress: Function(animation: Promise, progress: Number, remainingMs: Number)
 	complete: Function,
 	start: Function(animation: Function),
 	done: Function(animation: Promise, jumpedToEnd: Boolean),

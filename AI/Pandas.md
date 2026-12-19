@@ -638,7 +638,7 @@ goodGrade = grade[isGood] # array([[100,78,92],
 
 ### §2.13.2 `np,partition`
 
-`np.partition(arrau,k)`返回一个部分排序的数组，在该数组中存在着一个位置未知的分隔点，将数组实质上分为两个部分。在该点左侧最靠近的值是第$k$小的值，左侧是小于等于第$k$小的值，右侧是大于第$k$小的值，两侧区间无序。也可指定`axis=None`。
+`np.partition(array,k)`返回一个部分排序的数组，在该数组中存在着一个位置未知的分隔点，将数组实质上分为两个部分。在该点左侧最靠近的值是第$k$小的值，左侧是小于等于第$k$小的值，右侧是大于第$k$小的值，两侧区间无序。也可指定`axis=None`。
 
 `np.argpartition`同理。
 
@@ -999,9 +999,9 @@ rank.reset_index(name='sequence')
 `set_index(list)`返回一个以列表`list`中的字符串为索引的多级索引`DataFrame`。
 
 ```python
-rank.index.names=['country','year','filed']
+rank.index.names=['country','year','field']
 rank.reset_index(name='sequence').set_index(['year','sequence'])
-	#                country       filed
+	#                country       field
 	# year sequence
 	# 2021 1           China  Technology
 	#      2           China     Economy
@@ -1064,7 +1064,7 @@ $$
 >
 > 2. 忽略索引
 >
->    忽略原对象中的索引，一律按照`0,1,2,3,...`的顺序进行排列。需要设置设置`pd.concat(list,[ignore_index=False])`的可选形参`ignore_index=True`。
+>    忽略原对象中的索引，一律按照`0,1,2,3,...`的顺序进行排列。需要设置`pd.concat(list,[ignore_index=False])`的可选形参`ignore_index=True`。
 >
 >    ```python
 >    dataframe_1 = makeDataFrame('12','ab')
@@ -1212,7 +1212,7 @@ $$
 - `left_index`和`right_index`参数将左右两表的索引设置为键来实现合并。已经使用`DataFrame.set_index(indexName)`的`DataFrame`已丢失原有的递增整数列，直接使用`pd.merge()`时会产生`MergeError: No common columns to perform merge on.`。此时需要指定这两个参数均为`True`。
 
 - `how`设定不同表的行之间的连接规则，有内连接`how='inner'`取行与行的交集、外连接`how='outer'`取行与行的并集，左连接`how='left'`只取左表的行，右连接`how='right'`只取右边的行。以上方式中未定义的值全部取`NaN`。
-- `suffixs`设定两表存在相同的非索引列的列名时，左右两表的列名分别添加怎样的后缀，并将两个后缀以字符串的形式存储在列表中。缺省值为`suffixs=[_x,_y]`。
+- `suffixes`设定两表存在相同的非索引列的列名时，左右两表的列名分别添加怎样的后缀，并将两个后缀以字符串的形式存储在列表中。缺省值为`suffixes=[_x,_y]`。
 
 
 
@@ -1235,7 +1235,7 @@ dataframe_2.join(dataframe_1) #       age  level
 
 ### §3.8.4 `DataFrame.groupby()`
 
-`DataFrame.groupby(columnName)`返回一个`DataFrameGruopBy`对象，可以看作是将`columnName`中各值进行分组后产生的各种`DataFrame`的集合。`DataFrameGruopBy[columnName]`得到`pandas.core.groupby.SeriesGroupBy`对象。
+`DataFrame.groupby(columnName)`返回一个`DataFrameGroupBy`对象，可以看作是将`columnName`中各值进行分组后产生的各种`DataFrame`的集合。`DataFrameGroupBy[columnName]`得到`pandas.core.groupby.SeriesGroupBy`对象。
 
 事实上，`columnName`非常灵活：
 
@@ -1297,7 +1297,7 @@ dataframe_2.join(dataframe_1) #       age  level
 - `columnName`是用于储存任意**函数名、列表、字典混合体**的列表，返回一个带有该列表各元素构成的多级索引数组。TODO?????????????????????
 
   ```python
-  dateframe = dataframe.set_index(['data','rank'])
+  dataframe = dataframe.set_index(['data','rank'])
   identity_1 = [1,1,1,2,2,3] # 1~3为一组,4~5为一组,6单独一组
   def identity_2(number): #倒序排列
       if number == 1: return 'a'
@@ -1306,7 +1306,7 @@ dataframe_2.join(dataframe_1) #       age  level
   dataframe.groupby([identity1])????????????????????????????????????????????????????????????????????????????????????????????????????????????????????????
   ```
 
-可以使用循环对`DataFrameGruopBy`穷举。
+可以使用循环对`DataFrameGroupBy`穷举。
 
 ```python
 for (key,group) in dataframe.groupby('key'):
@@ -1316,9 +1316,9 @@ for (key,group) in dataframe.groupby('key'):
 	# The shape of C is (2, 3)
 ```
 
-### §3.8.5 `DataFrameGruopBy.aggregate()`
+### §3.8.5 `DataFrameGroupBy.aggregate()`
 
-`FrameGruopBy.aggregate()`能方便的实现累加操作。
+`FrameGroupBy.aggregate()`能方便的实现累加操作。
 
 - 传函数列表`[function_1,function_2,...]`
 
@@ -1363,9 +1363,9 @@ for (key,group) in dataframe.groupby('key'):
 
 ```python
 def isLargeStd(dataframe,column,maxStd):
-    def isLargeStdExplict(dataframe):
+    def isLargeStdExplicit(dataframe):
         return dataframe[column].std()>maxStd
-    return isLargeStdExplict
+    return isLargeStdExplicit
 ?????????????????(TODO://)
 ```
 
@@ -1511,7 +1511,7 @@ titanic.pivot_table('survived',['sex',age],[fare,'class']).round(2)
 
   ```python
   data = ['hello',None,'world']
-  data_capittal = [item.capitalize for item in data]
+  data_capital = [item.capitalize for item in data]
   # AttributeError: 'str' object has no attribute 'capitalize'
   ```
 

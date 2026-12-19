@@ -84,7 +84,7 @@ Qt提供了以下方法限制窗口的尺寸范围：
 | ------------------------------------------------------------ | ---------------- |
 | `PyQt6.QtWidgets.setMinimumWidth(int)`                       | 设置窗体最小宽度 |
 | `PyQt6.QtWidgets.setMinimumHeight(int)`                      | 设置窗体最小高度 |
-| `PyQt6.QtWidgets.setMinimumSize(width, height)`<br />`PyQt6.QtWidgets.setMinumumSize(QSize)` | 设置窗体最小尺寸 |
+| `PyQt6.QtWidgets.setMinimumSize(width, height)`<br />`PyQt6.QtWidgets.setMinimumSize(QSize)` | 设置窗体最小尺寸 |
 | `PyQt6.QtWidgets.setMaximumWidth(int)`                       | 设置窗体最小宽度 |
 | `PyQt6.QtWidgets.setMaximumHeight(int)`                      | 设置窗体最小高度 |
 | `PyQt6.QtWidgets.setMaximumSize(width, height)`<br />`PyQt6.QtWidgets.setMaximumSize(QSize)` | 设置窗体最小尺寸 |
@@ -200,7 +200,7 @@ Qt[提供了以下方法](https://doc.qt.io/qtforpython-6/PySide6/QtGui/QFont.ht
 | 方法名                                                       | 作用                                                         |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | `PyQt6.QtGui.QFont.setBold(bool)`                            | 粗体                                                         |
-| ``PyQt6.QtGui.QFont.setCaptitalization(a0: PyQt6.QtGui.QFont.Capitalization)`` | 首字母大写                                                   |
+| ``PyQt6.QtGui.QFont.setCapitalization(a0: PyQt6.QtGui.QFont.Capitalization)`` | 首字母大写                                                   |
 | `PyQt6.QtGui.QFont.setFamilies(typing.Iterable[str])`        | 字体名称列表                                                 |
 | `PyQt6.QtGui.QFont.setFamily(str)`                           | 字体名称                                                     |
 | `PyQt6.QtGui.QFont.setFeature(tag: str, value: int)`         | 字体高级属性                                                 |
